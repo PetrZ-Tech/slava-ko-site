@@ -45,9 +45,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+@layer base {
 a {
   color: inherit;
   text-decoration: none;
+}
+
 }
 
 ::selection {
@@ -226,4 +229,16 @@ a {
   31% {
     background: #b79a6b;
   }
+}
+
+/* November accessibility and navigation refinements */
+html { scroll-padding-top: calc(var(--header-height) + 16px); }
+:where(a, button, input, select, textarea):focus-visible { outline: 2px solid #B79A6B; outline-offset: 3px; }
+.hero-slide:first-child { animation-delay: -2s; }
+.hero-slide-indicator:first-child { animation-delay: -2s; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .hero-slide { opacity: 0; }
+  .hero-slide:first-child { opacity: 1; }
 }
